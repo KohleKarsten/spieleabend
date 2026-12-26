@@ -134,23 +134,34 @@ body:has(#menu:not([hidden])){color-scheme:dark;--ink:#f8ecd6;background:radial-
 #menu .tile{border:1px solid #ffd58a;box-shadow:0 0 0 4px #06170f88,0 0 0 5px #ffd58a55,0 16px 36px #000b;transition:transform .15s;animation:rise .6s both}
 #menu .tile:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){#intro{display:none}#menu .tile{animation:none}}
-#gi{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;animation:out .7s forwards}
-#gi.f{animation-delay:1.8s;background:#07505a}#gi.w{animation-delay:3s;background:#000}
+#gi{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;animation:out .7s forwards}
+#gi.f{animation-delay:3.4s;background:radial-gradient(circle at 50% 45%,#11919e,#052d35 70%,#021518)}#gi.w{animation-delay:5.3s;background:#000}
 @keyframes out{to{opacity:0;visibility:hidden}}
-#gi.f .row7{display:flex;gap:4px}
-#gi.f .row7 i{width:11.5vw;max-width:52px;aspect-ratio:3/4;display:grid;place-items:center;border-radius:8px;background:#f6ead0;border:3px solid var(--c);color:var(--c);font:normal 1.7rem 'Lilita One',system-ui,sans-serif;animation:deal7 .4s calc(var(--n)*.07s) cubic-bezier(.2,.9,.3,1.2) both;will-change:transform,opacity}
-@keyframes deal7{from{opacity:0;transform:translate3d(0,-60px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-#gi.f b{margin-top:28px;font:400 4.4rem 'Lilita One',system-ui,sans-serif;color:#ffcf3f;animation:pop .4s .6s cubic-bezier(.2,1.6,.4,1) both;will-change:transform,opacity}
-@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-#gi.w .bgw{position:absolute;inset:0;background:var(--wald) 50% 0/cover;animation:cine 3.7s ease-out both;will-change:transform,opacity}
-@keyframes cine{0%{opacity:0;transform:scale(1.25)}35%{opacity:1}to{opacity:1;transform:scale(1)}}
-#gi.w::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#05081a99,transparent 45%),linear-gradient(#000 0,transparent 25%,transparent 70%,#000)}
-#gi.w b{position:relative;z-index:1;font:700 2.7rem Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.3em;margin-right:-.3em;color:#f6e7bd;text-shadow:0 2px 18px #000,0 0 28px #e9c46866;animation:soft 1.6s .7s ease-out both}
-#gi.w s{position:relative;z-index:1;width:220px;height:1px;margin-top:14px;text-decoration:none;background:linear-gradient(90deg,transparent,#e9d29a,transparent);animation:line 1.4s 1.2s ease-out both}
-@keyframes soft{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
-@keyframes line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
-#gi.w u{position:absolute;z-index:1;left:var(--l);top:var(--t);width:4px;height:4px;border-radius:50%;background:#fff6c8;box-shadow:0 0 10px 4px #ffc85a88;animation:drift 3.5s var(--d) ease-in-out both}
-@keyframes drift{0%{opacity:0}30%{opacity:1}70%{opacity:.5}to{opacity:0;transform:translate3d(16px,-60px,0)}}
+#gi .stage{position:absolute;left:50%;top:44%;width:160px;height:224px;margin:-112px 0 0 -80px;perspective:900px}
+#gi .c,#gi .side{position:absolute;inset:0;border-radius:16px;box-sizing:border-box}
+#gi .back7{background:repeating-linear-gradient(45deg,#c22f66 0 8px,#a9245a 8px 16px);border:7px solid #f6ead0;box-shadow:0 3px 8px #0006}
+#gi .c{animation:shuf 1.5s .15s cubic-bezier(.5,0,.3,1) both;will-change:transform}
+@keyframes shuf{0%{transform:translate3d(0,70vh,0)}18%,100%{transform:translate3d(0,calc(var(--k)*-2px),0)}38%,68%{transform:translate3d(calc(var(--x)*1px),calc(var(--y)*1px),0) rotate(calc(var(--x)*.16deg))}53%,83%{transform:translate3d(0,calc(var(--k)*-2px),0)}}
+#gi .top{position:absolute;inset:0;transform-style:preserve-3d;animation:turnc .8s 1.75s cubic-bezier(.45,0,.25,1.25) both;will-change:transform}
+@keyframes turnc{0%{transform:translateY(-16px) rotateY(0) scale(1)}50%{transform:translateY(-60px) rotateY(90deg) scale(1.3)}100%{transform:translateY(-16px) rotateY(180deg) scale(1.3)}}
+#gi .side{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#gi .face{transform:rotateY(180deg);background:#f6ead0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 2.7rem/1 'Lilita One',system-ui,sans-serif;color:#007d80;border:6px solid #ffcf3f;box-shadow:inset 0 0 0 4px #c22f66}
+#gi .face em{font-style:normal;font-size:6.5rem;color:#c22f66}
+#gi .burst{position:absolute;left:50%;top:44%;width:180vmax;height:180vmax;margin:-90vmax;border-radius:50%;background:repeating-conic-gradient(#ffcf3f40 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(#000,transparent 55%);mask:radial-gradient(#000,transparent 55%);animation:burst 1.7s 2.15s ease-out both;will-change:transform,opacity}
+@keyframes burst{from{opacity:0;transform:scale(.2)}30%{opacity:1}to{opacity:.7;transform:scale(1) rotate(40deg)}}
+#gi .cam{position:absolute;inset:0;background:var(--wald) 8% 50%/auto 100% no-repeat;animation:cam 5.8s cubic-bezier(.3,0,.2,1) both;will-change:transform,background-position}
+@keyframes cam{0%{opacity:0;background-position:8% 50%;transform:scale(1.35)}20%{opacity:1}100%{opacity:1;background-position:52% 50%;transform:scale(1.02)}}
+#gi .gate{position:absolute;top:0;bottom:0;width:80%;background:var(--wald) 0 50%/auto 100%;filter:brightness(.35);animation:gate 2.8s .2s cubic-bezier(.55,0,.25,1) both;will-change:transform,opacity}
+#gi .gl{left:0;--to:-90%;-webkit-mask:linear-gradient(90deg,#000 45%,transparent);mask:linear-gradient(90deg,#000 45%,transparent)}
+#gi .gr{right:0;--to:90%;background-position:100% 50%;-webkit-mask:linear-gradient(270deg,#000 45%,transparent);mask:linear-gradient(270deg,#000 45%,transparent)}
+@keyframes gate{0%{opacity:1;transform:scale(1.1)}75%{opacity:1}to{opacity:0;transform:translate3d(var(--to),0,0) scale(1.8)}}
+#gi .shade{position:absolute;inset:0;background:radial-gradient(ellipse 90% 30% at 50% 42%,#030518cc,transparent),radial-gradient(transparent 45%,#000c);animation:fadein 1.5s 2s both}
+#gi .bar7{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2}
+#gi canvas{position:absolute;inset:0;width:100%;height:100%}
+#gi h2{position:absolute;left:0;right:0;top:36%;margin:0;text-align:center;font:900 3.1rem 'Cinzel Decorative',Cinzel,Georgia,serif;white-space:nowrap}
+#gi h2 i{display:inline-block;font-style:normal;background:linear-gradient(#fffdf2,#f2cd76 55%,#9c6b25);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ffc85a88) drop-shadow(0 3px 6px #000);animation:letter 1s calc(2.6s + var(--n)*.13s) cubic-bezier(.2,.7,.2,1) both}
+@keyframes letter{from{opacity:0;transform:translateY(26px) scale(1.7)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#gi{display:none}}
 </style>
 </head>
@@ -308,10 +319,17 @@ requestAnimationFrame(frame);
 document.getElementById('menu').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const f=t.dataset.g==='app',o=document.createElement('div');
  o.id='gi';o.className=f?'f':'w';o.setAttribute('aria-hidden','true');
- const C=['#c01878','#007d80','#4f8a10','#d96500','#c62020','#1565a8','#7b2d6e'];
- o.innerHTML=f?`<div class="row7">${C.map((c,i)=>`<i style="--c:${c};--n:${i}">${i+1}</i>`).join('')}</div><b>FLIP 7</b>`
-  :'<div class="bgw"></div><b>Wizard</b><s></s>'+Array.from({length:14},()=>`<u style="--l:${Math.random()*100}%;--t:${30+Math.random()*65}%;--d:${Math.random()}s"></u>`).join('');
- document.body.appendChild(o);const go=()=>o.remove();o.onclick=go;setTimeout(go,f?2500:3700)});
+ if(f){const P=[[-105,18],[95,-12],[-70,-30],[120,26],[-125,-8],[65,36],[-40,22],[40,-26],[0,0]];
+  o.innerHTML='<div class="burst"></div><div class="stage">'+P.map((p,k)=>k<8?`<div class="c back7" style="--x:${p[0]};--y:${p[1]};--k:${k}"></div>`:`<div class="c" style="--x:0;--y:0;--k:${k}"><div class="top"><div class="side back7"></div><div class="side face">FLIP<em>7</em></div></div></div>`).join('')+'</div>'}
+ else o.innerHTML='<div class="cam"></div><div class="gate gl"></div><div class="gate gr"></div><div class="shade"></div><canvas></canvas><h2>'+[...'Wizard'].map((l,n)=>`<i style="--n:${n}">${l}</i>`).join('')+'</h2><div class="bar7" style="top:0"></div><div class="bar7" style="bottom:0"></div>';
+ document.body.appendChild(o);const go=()=>o.remove();o.onclick=go;setTimeout(go,f?4100:6000);
+ const c=o.querySelector('canvas');if(!c)return;const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,dot=document.createElement('canvas'),d=dot.getContext('2d');
+ dot.width=dot.height=32;const q=d.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fffbe0');q.addColorStop(.25,'#ffd36acc');q.addColorStop(1,'transparent');d.fillStyle=q;d.fillRect(0,0,32,32);
+ const F=Array.from({length:90},()=>({a:Math.random()*6.283,r:.3+Math.random(),s:4+Math.random()*16,v:Math.random()}));let t0;
+ (function draw(ms){if(!o.isConnected)return;t0=t0||ms||performance.now();const t=((ms||t0)-t0)/1000;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  const pull=Math.min(1,Math.max(0,(t-1.2)/1.8)),out=Math.max(0,t-3.3);
+  for(const p of F){const a=p.a+t*(.5+p.v),R=p.r*W*(.85-.6*pull)+out*p.v*110;x.globalAlpha=Math.min(1,t/1.2)*(.4+.6*Math.abs(Math.sin(t*2+p.a*3)));x.drawImage(dot,W/2+Math.cos(a)*R-p.s/2,H*.42+Math.sin(a)*R*(.9-.6*pull)-out*p.v*40-p.s/2,p.s,p.s)}
+  requestAnimationFrame(draw)})()});
 </script>
 </body>
 </html>
