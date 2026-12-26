@@ -134,6 +134,24 @@ body:has(#menu:not([hidden])){color-scheme:dark;--ink:#f8ecd6;background:radial-
 #menu .tile{border:1px solid #ffd58a;box-shadow:0 0 0 4px #06170f88,0 0 0 5px #ffd58a55,0 16px 36px #000b;transition:transform .15s;animation:rise .6s both}
 #menu .tile:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){#intro{display:none}#menu .tile{animation:none}}
+#gi{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:out .5s 2.1s forwards;cursor:pointer}
+@keyframes out{to{opacity:0;visibility:hidden}}
+#gi.f{background:radial-gradient(circle,#0f9aa8,#06343c 75%)}
+#gi.f .row7{display:flex;gap:4px;perspective:600px}
+#gi.f .row7 i{width:11.5vw;max-width:52px;aspect-ratio:3/4;display:grid;place-items:center;border-radius:8px;background:#f6ead0;border:3px solid var(--c);color:var(--c);font:normal 1.7rem 'Lilita One',system-ui,sans-serif;animation:flip .55s calc(var(--n)*.12s) both}
+@keyframes flip{from{opacity:0;transform:translateY(-40vh) rotateY(540deg)}to{opacity:1;transform:none}}
+#gi.f b{margin-top:28px;font:400 4.4rem 'Lilita One',system-ui,sans-serif;color:#ffcf3f;text-shadow:0 5px 0 #c22f66;animation:pop .5s 1s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(3) rotate(-12deg)}to{opacity:1;transform:rotate(-4deg)}}
+#gi.f u{position:absolute;left:50%;top:55%;width:10px;height:16px;background:var(--c);animation:boom 1s 1.15s cubic-bezier(.1,.7,.4,1) both}
+@keyframes boom{0%{opacity:0}1%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(600deg)}}
+#gi.w{background:linear-gradient(#05081a55,#05081acc),var(--wald) 50% 0/cover,#05081a}
+#gi.w::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid #ffd58a;box-shadow:0 0 30px #ffd58a,inset 0 0 30px #8b5cf6,0 0 0 14px #ffd58a22;animation:rune 2.2s ease-out both}
+@keyframes rune{from{opacity:0;transform:scale(.1)}40%{opacity:1}to{opacity:.6;transform:scale(1.25)}}
+#gi.w b{position:relative;font:900 3.2rem 'Cinzel Decorative',Cinzel,Georgia,serif;color:#fff0c4;text-shadow:0 0 12px #ffb84d,0 0 34px #8b5cf6,0 2px 8px #000;animation:emerge 1.3s .25s both}
+@keyframes emerge{from{opacity:0;filter:blur(16px);letter-spacing:.5em}to{opacity:1;filter:blur(0);letter-spacing:.02em}}
+#gi.w u{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 12px 4px #ffc85a;animation:boom2 1.5s .35s ease-out both}
+@keyframes boom2{0%{opacity:0}10%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y))}}
+@media(prefers-reduced-motion:reduce){#gi{display:none}}
 </style>
 </head>
 <body><div id="intro" aria-hidden="true"><div class="fan"><i style="--r:-32deg;--c:#c53030;--d:0s">✦</i><i style="--r:-16deg;--c:#2b6cb0;--d:.1s">✦</i><i style="--r:0deg;--c:#b7791f;--d:.2s">★</i><i style="--r:16deg;--c:#2f855a;--d:.3s">✦</i><i style="--r:32deg;--c:#6b46c1;--d:.4s">✦</i></div><b>Spieleabend</b><small>Die Karten sind gemischt</small></div>
@@ -285,6 +303,15 @@ function frame(ms){
 }
 requestAnimationFrame(frame);
 })();
+</script>
+<script>
+document.getElementById('menu').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const f=t.dataset.g==='app',o=document.createElement('div');
+ o.id='gi';o.className=f?'f':'w';o.setAttribute('aria-hidden','true');
+ const C=['#c01878','#007d80','#4f8a10','#d96500','#c62020','#1565a8','#7b2d6e'];
+ const bits=Array.from({length:28},(_,i)=>{const a=i/28*6.283,d=120+Math.random()*160;return `<u style="--c:${f?C[i%7]:''};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px"></u>`}).join('');
+ o.innerHTML=(f?`<div class="row7">${C.map((c,i)=>`<i style="--c:${c};--n:${i}">${i+1}</i>`).join('')}</div><b>FLIP 7</b>`:'<b>Wizard</b>')+bits;
+ document.body.appendChild(o);const go=()=>o.remove();o.onclick=go;setTimeout(go,2700)});
 </script>
 </body>
 </html>
