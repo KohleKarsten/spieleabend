@@ -192,12 +192,25 @@ body:has(#menu:not([hidden])){color-scheme:dark;--ink:#f8ecd6;background:radial-
 .wz .pad button:active{transform:scale(.92);background:var(--orb) center/contain no-repeat;color:#fff;filter:brightness(1.35) drop-shadow(0 0 12px #6db8ff)}
 .wz .pad button:disabled{opacity:.3;filter:grayscale(1)}
 .wz .total,.chip{font-variant-numeric:lining-nums}
+body.wz #wiz,body.wz #wiz button,body.wz #wiz input,body.wz #wiz h1,body.wz #wiz .q,body.wz #wiz .total,body.wz .back{font-family:Cinzel,Georgia,serif;font-variant-numeric:lining-nums}
+body.wz #wiz p,body.wz #wiz .sub,body.wz #wiz input::placeholder{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600}
+body.wz #wiz p{text-align:center;font-size:1.25rem;color:#f3e6bf;text-shadow:0 2px 6px #000}
+body.wz #wiz h1{letter-spacing:.12em;text-transform:uppercase;font-size:2.1rem;font-weight:700}
+body.wz #wiz .q{letter-spacing:.08em;font-size:2.1rem;font-weight:700}
+body.wz #wiz .wp b:first-child{font-weight:700;font-size:1.15rem;letter-spacing:.05em}
+body.wz #wiz .wp i{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1rem}
+body.wz #wiz .total{font-size:1.6rem;font-weight:700}
+body.wz #wiz .chip{font-size:.85rem}
+body.wz #wiz .wp button,body.wz #wiz .row button,body.wz #wiz .row input,body.wz .back{border:1px solid #e9c873aa;border-radius:6px;background:#080d2ccc;color:#f6e7bd;font-size:.95rem;font-weight:700;letter-spacing:.06em}
+body.wz #wiz .row input{font-size:1.05rem}
+body.wz #wiz .main{font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+body.wz #wiz button.num{font-family:Cinzel,Georgia,serif;font-size:1.45rem}
 </style>
 </head>
 <body><div id="intro" aria-hidden="true"><div class="fan"><i style="--r:-32deg;--c:#c53030;--d:0s">✦</i><i style="--r:-16deg;--c:#2b6cb0;--d:.1s">✦</i><i style="--r:0deg;--c:#b7791f;--d:.2s">★</i><i style="--r:16deg;--c:#2f855a;--d:.3s">✦</i><i style="--r:32deg;--c:#6b46c1;--d:.4s">✦</i></div><b>Spieleabend</b><small>Die Karten sind gemischt</small></div>
 <script>(()=>{const i=document.getElementById('intro'),go=()=>i.remove();i.onclick=go;setTimeout(go,3200)})();</script>
 <button class="back" id="home" hidden>☰ Menü</button>
-<main id="menu"><h1>Spieleabend</h1><p style="text-align:center;opacity:.6;margin:-20px 0 16px;font-size:.8rem">Version 8</p><button class="tile t7" data-g="app">Flip 7</button><button class="tile tw" data-g="wiz"><span class="logo" role="img" aria-label="Wizard"></span></button></main>
+<main id="menu"><h1>Spieleabend</h1><p style="text-align:center;opacity:.6;margin:-20px 0 16px;font-size:.8rem">Version 9</p><button class="tile t7" data-g="app">Flip 7</button><button class="tile tw" data-g="wiz"><span class="logo" role="img" aria-label="Wizard"></span></button></main>
 <main id="app" hidden></main>
 <main id="wiz" hidden></main>
 <script>
