@@ -134,23 +134,23 @@ body:has(#menu:not([hidden])){color-scheme:dark;--ink:#f8ecd6;background:radial-
 #menu .tile{border:1px solid #ffd58a;box-shadow:0 0 0 4px #06170f88,0 0 0 5px #ffd58a55,0 16px 36px #000b;transition:transform .15s;animation:rise .6s both}
 #menu .tile:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){#intro{display:none}#menu .tile{animation:none}}
-#gi{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:out .5s 2.1s forwards;cursor:pointer}
+#gi{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;animation:out .7s forwards}
+#gi.f{animation-delay:1.8s;background:#07505a}#gi.w{animation-delay:3s;background:#000}
 @keyframes out{to{opacity:0;visibility:hidden}}
-#gi.f{background:radial-gradient(circle,#0f9aa8,#06343c 75%)}
-#gi.f .row7{display:flex;gap:4px;perspective:600px}
-#gi.f .row7 i{width:11.5vw;max-width:52px;aspect-ratio:3/4;display:grid;place-items:center;border-radius:8px;background:#f6ead0;border:3px solid var(--c);color:var(--c);font:normal 1.7rem 'Lilita One',system-ui,sans-serif;animation:flip .55s calc(var(--n)*.12s) both}
-@keyframes flip{from{opacity:0;transform:translateY(-40vh) rotateY(540deg)}to{opacity:1;transform:none}}
-#gi.f b{margin-top:28px;font:400 4.4rem 'Lilita One',system-ui,sans-serif;color:#ffcf3f;text-shadow:0 5px 0 #c22f66;animation:pop .5s 1s cubic-bezier(.2,1.8,.4,1) both}
-@keyframes pop{from{opacity:0;transform:scale(3) rotate(-12deg)}to{opacity:1;transform:rotate(-4deg)}}
-#gi.f u{position:absolute;left:50%;top:55%;width:10px;height:16px;background:var(--c);animation:boom 1s 1.15s cubic-bezier(.1,.7,.4,1) both}
-@keyframes boom{0%{opacity:0}1%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(600deg)}}
-#gi.w{background:linear-gradient(#05081a55,#05081acc),var(--wald) 50% 0/cover,#05081a}
-#gi.w::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid #ffd58a;box-shadow:0 0 30px #ffd58a,inset 0 0 30px #8b5cf6,0 0 0 14px #ffd58a22;animation:rune 2.2s ease-out both}
-@keyframes rune{from{opacity:0;transform:scale(.1)}40%{opacity:1}to{opacity:.6;transform:scale(1.25)}}
-#gi.w b{position:relative;font:900 3.2rem 'Cinzel Decorative',Cinzel,Georgia,serif;color:#fff0c4;text-shadow:0 0 12px #ffb84d,0 0 34px #8b5cf6,0 2px 8px #000;animation:emerge 1.3s .25s both}
-@keyframes emerge{from{opacity:0;filter:blur(16px);letter-spacing:.5em}to{opacity:1;filter:blur(0);letter-spacing:.02em}}
-#gi.w u{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 12px 4px #ffc85a;animation:boom2 1.5s .35s ease-out both}
-@keyframes boom2{0%{opacity:0}10%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y))}}
+#gi.f .row7{display:flex;gap:4px}
+#gi.f .row7 i{width:11.5vw;max-width:52px;aspect-ratio:3/4;display:grid;place-items:center;border-radius:8px;background:#f6ead0;border:3px solid var(--c);color:var(--c);font:normal 1.7rem 'Lilita One',system-ui,sans-serif;animation:deal7 .4s calc(var(--n)*.07s) cubic-bezier(.2,.9,.3,1.2) both;will-change:transform,opacity}
+@keyframes deal7{from{opacity:0;transform:translate3d(0,-60px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+#gi.f b{margin-top:28px;font:400 4.4rem 'Lilita One',system-ui,sans-serif;color:#ffcf3f;animation:pop .4s .6s cubic-bezier(.2,1.6,.4,1) both;will-change:transform,opacity}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+#gi.w .bgw{position:absolute;inset:0;background:var(--wald) 50% 0/cover;animation:cine 3.7s ease-out both;will-change:transform,opacity}
+@keyframes cine{0%{opacity:0;transform:scale(1.25)}35%{opacity:1}to{opacity:1;transform:scale(1)}}
+#gi.w::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#05081a99,transparent 45%),linear-gradient(#000 0,transparent 25%,transparent 70%,#000)}
+#gi.w b{position:relative;z-index:1;font:700 2.7rem Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.3em;margin-right:-.3em;color:#f6e7bd;text-shadow:0 2px 18px #000,0 0 28px #e9c46866;animation:soft 1.6s .7s ease-out both}
+#gi.w s{position:relative;z-index:1;width:220px;height:1px;margin-top:14px;text-decoration:none;background:linear-gradient(90deg,transparent,#e9d29a,transparent);animation:line 1.4s 1.2s ease-out both}
+@keyframes soft{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+#gi.w u{position:absolute;z-index:1;left:var(--l);top:var(--t);width:4px;height:4px;border-radius:50%;background:#fff6c8;box-shadow:0 0 10px 4px #ffc85a88;animation:drift 3.5s var(--d) ease-in-out both}
+@keyframes drift{0%{opacity:0}30%{opacity:1}70%{opacity:.5}to{opacity:0;transform:translate3d(16px,-60px,0)}}
 @media(prefers-reduced-motion:reduce){#gi{display:none}}
 </style>
 </head>
@@ -309,9 +309,9 @@ document.getElementById('menu').addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const f=t.dataset.g==='app',o=document.createElement('div');
  o.id='gi';o.className=f?'f':'w';o.setAttribute('aria-hidden','true');
  const C=['#c01878','#007d80','#4f8a10','#d96500','#c62020','#1565a8','#7b2d6e'];
- const bits=Array.from({length:28},(_,i)=>{const a=i/28*6.283,d=120+Math.random()*160;return `<u style="--c:${f?C[i%7]:''};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px"></u>`}).join('');
- o.innerHTML=(f?`<div class="row7">${C.map((c,i)=>`<i style="--c:${c};--n:${i}">${i+1}</i>`).join('')}</div><b>FLIP 7</b>`:'<b>Wizard</b>')+bits;
- document.body.appendChild(o);const go=()=>o.remove();o.onclick=go;setTimeout(go,2700)});
+ o.innerHTML=f?`<div class="row7">${C.map((c,i)=>`<i style="--c:${c};--n:${i}">${i+1}</i>`).join('')}</div><b>FLIP 7</b>`
+  :'<div class="bgw"></div><b>Wizard</b><s></s>'+Array.from({length:14},()=>`<u style="--l:${Math.random()*100}%;--t:${30+Math.random()*65}%;--d:${Math.random()}s"></u>`).join('');
+ document.body.appendChild(o);const go=()=>o.remove();o.onclick=go;setTimeout(go,f?2500:3700)});
 </script>
 </body>
 </html>
